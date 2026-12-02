@@ -10,13 +10,10 @@
 using namespace std;
 
 int main() {
-  const int maxSize = 100;
-  int matrix[maxSize][maxSize];
+  int matrix[100][100];
   int rows, columns;
   int maxSum, minSum;
   int maxRow, minRow;
-  int zero = 0;
-  int startOfCounting = 1;
 
   cout << "Enter number of rows: ";
   cin >> rows;
@@ -26,68 +23,68 @@ int main() {
 
   cout << "Enter elements of matrix:" << endl;
 
-  for (int i = zero; i < rows; ++i) {
-    for (int j = zero; j < columns; ++j) {
-      cin >> matrix[i][j];
+  for (int rowIndex = 0; rowIndex < rows; ++rowIndex) {
+    for (int columnIndex = 0; columnIndex < columns; ++columnIndex) {
+      cin >> matrix[rowIndex][columnIndex];
     }
   }
 
   cout << "Matrix:" << endl;
 
-  for (int i = zero; i < rows; ++i) {
-    for (int j = zero; j < columns; ++j) {
-      cout << matrix[i][j] << "\t";
+  for (int rowIndex = 0; rowIndex < rows; ++rowIndex) {
+    for (int columnIndex = 0; columnIndex < columns; ++columnIndex) {
+      cout << matrix[rowIndex][columnIndex] << "\t";
     }
     cout << endl;
   }
 
   maxSum = 0;
-  minSum = 0;
+
+  for (int columnIndex = 0; columnIndex < columns; ++columnIndex) {
+    maxSum += matrix[0][columnIndex];
+  }
+
+  minSum = maxSum;
   maxRow = 0;
   minRow = 0;
 
-  for (int j = zero; j < columns; ++j) {
-    maxSum += matrix[zero][j];
-    minSum += matrix[zero][j];
-  }
+  for (int rowIndex = 1; rowIndex < rows; ++rowIndex) {
+    int currentSum = 0;
 
-  for (int i = startOfCounting; i < rows; ++i) {
-    int currentSum = zero;
-
-    for (int j = zero; j < columns; ++j) {
-      currentSum += matrix[i][j];
+    for (int columnIndex = 0; columnIndex < columns; ++columnIndex) {
+      currentSum += matrix[rowIndex][columnIndex];
     }
 
     if (currentSum > maxSum) {
       maxSum = currentSum;
-      maxRow = i;
+      maxRow = rowIndex;
     }
 
     if (currentSum < minSum) {
       minSum = currentSum;
-      minRow = i;
+      minRow = rowIndex;
     }
   }
 
   cout << "Row with max sum:" << endl;
 
-  for (int j = zero; j < columns; j++) {
-    cout << matrix[maxRow][j] << "\t";
+  for (int columnIndex = 0; columnIndex < columns; ++columnIndex) {
+    cout << matrix[maxRow][columnIndex] << "\t";
   }
 
   cout << endl
-  << "Number of row: " << maxRow + 1 << endl
-  << "Summary of elements: " << maxSum << endl
-  << endl
-  << "Row with min sum:" << endl;
+       << "Number of row: " << maxRow + 1 << endl
+       << "Summary of elements: " << maxSum << endl
+       << endl
+       << "Row with min sum:" << endl;
 
-  for (int j = 0; j < columns; j++) {
-    cout << matrix[minRow][j] << "\t";
+  for (int columnIndex = 0; columnIndex < columns; ++columnIndex) {
+    cout << matrix[minRow][columnIndex] << "\t";
   }
 
   cout << endl
-  << "Number of row: " << minRow + 1 << endl
-  << "Summary of elements: " << minSum << endl;
+       << "Number of row: " << minRow + 1 << endl
+       << "Summary of elements: " << minSum << endl;
 
-    return 0;
+  return 0;
 }
